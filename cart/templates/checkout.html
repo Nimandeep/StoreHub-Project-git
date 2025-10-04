@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - The Style Edit</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <style>
+    .checkout-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .checkout-form {
+      flex: 2;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+
+    .checkout-form h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .order-summary {
+      flex: 1;
+      background: #fafafa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      height: fit-content;
+    }
+
+    .summary-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .summary-total {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ddd;
+      margin-top: 1rem;
+    }
+
+    .place-order-btn {
+      margin-top: 2rem;
+      width: 100%;
+      padding: 1rem;
+      background-color: #000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .place-order-btn:hover {
+      background-color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="checkout-container">
+    <section class="checkout-form">
+      <h2>Shipping & Billing Details</h2>
+      <form action="" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" name="full_name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Shipping Address</label>
+          <textarea id="address" name="address" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" required />
+        </div>
+        <div class="form-group">
+          <label for="postal_code">Postal Code</label>
+          <input type="text" id="postal_code" name="postal_code" required />
+        </div>
+        <div class="form-group">
+          <label for="payment_method">Payment Method</label>
+          <select id="payment_method" name="payment_method" required>
+            <option value="">Select a method</option>
+            <option value="cod">Cash on Delivery</option>
+            <option value="card">Credit/Debit Card</option>
+          </select>
+        </div>
+
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+    </section>
+
+    <aside class="order-summary">
+      <div class="summary-title">Order Summary</div>
+      {% for item in cart_items %}
+      <div class="summary-row">
+        <span>{{ item.product.Name }} × {{ item.quantity }}</span>
+        <span>${{ item.product.Price|floatformat:2 }}</span>
+      </div>
+      {% endfor %}
+      <div class="summary-total">
+        <span>Total</span>
+        <span>${{ cart_total|floatformat:2 }}</span>
+      </div>
+    </aside>
+  </main>
+
+</body>
+</html>

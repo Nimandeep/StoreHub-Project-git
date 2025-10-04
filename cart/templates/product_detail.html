@@ -1,0 +1,181 @@
+{% comment %} {% extends 'base.html' %} {% endcomment %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The style Edit - eCommerce Website</title>
+   <link rel="shortcut icon" href="./assets/images/logo/favicon.ico" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="{% static 'css/style_prefix.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+    <style>
+        .product-detail-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    gap: 2rem;
+}
+
+.product-images {
+    flex: 1;
+}
+
+.product-images .main-image {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-info {
+    flex: 1;
+    padding: 1rem;
+}
+
+.price-section {
+    margin: 1.5rem 0;
+    font-size: 1.5rem;
+}
+
+.current-price {
+    font-weight: bold;
+    color: #e63946;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 0.5rem;
+}
+
+.discount {
+    background: #e63946;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+}
+
+.product-actions {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-selector input {
+    width: 50px;
+    text-align: center;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+}
+
+.quantity-selector button {
+    padding: 0.5rem 1rem;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.add-to-cart-btn {
+    padding: 0.5rem 2rem;
+    background: #000;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.wishlist-btn {
+    padding: 0.5rem 1rem;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.product-details {
+    margin-top: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .product-detail-container {
+        flex-direction: column;
+    }
+}
+    </style>
+<body>
+
+
+{% comment %} {% block content %} {% endcomment %}
+<div class="product-detail-container">
+    <div class="product-images">
+        <img src="{{ dd.Image.url }}" alt="{{ dd.Name }}" class="main-image">
+        <!-- Add more images if needed -->
+    </div>
+    
+    <div class="product-info">
+        <h1>{{ dd.Name }}</h1>
+        <div class="product-meta">
+            <span class="category">{{ dd.Category }}</span>
+            <div class="rating">★★★★☆ (128 reviews)</div>
+        </div>
+        
+        <div class="price-section">
+            <span class="current-price">${{ dd.Price }}</span>
+            <span class="old-price">$37.50</span>
+            <span class="discount">-20%</span>
+        </div>
+        
+        <div class="product-description">
+            <p>{{ dd.Description }}</p>
+        </div>
+        
+        <div class="product-actions">
+         <form method="POST" action=''>
+            {% csrf_token %}
+             <input type="number" value="1" min="1" name="qty">
+                <button type='submit' class="btn btn-danger ">Add to cart</button>
+
+         </form>
+
+      
+            <!-- <button class="wishlist-btn">♥ Add to Wishlist</button> -->
+        </div>
+        
+        <div class="product-details">
+            <h3>Product Details</h3>
+            <ul>
+                <li><strong>Material:</strong> {{ dd.Material }}</li>
+                <li><strong>Color:</strong> {{ dd.Color }}</li>
+                <li><strong>Size:</strong> S, M, L, XL</li>
+                <!-- Add more details as needed -->
+            </ul>
+        </div>
+    </div>
+</div>
+{% comment %} {% endblock %} {% endcomment %}
+
+
+</body>
+</html>
